@@ -1,46 +1,154 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>CEA 2026 | Community Awards</title>
+<title>CEA 2026 | Community Editor Awards</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090909;--panel:#141414;--gold:#d8b45b;--gold2:#f2d88e;--muted:#aaa;--line:#4b3a1c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#392a10,#111 38%,#080808 75%);color:#f6f1e6;font-family:Arial,Helvetica,sans-serif}.wrap{width:min(1120px,92%);margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #4b3a1c}.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:1.25rem}.brand span{color:white}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--gold2);font-size:.7rem;letter-spacing:1.3px}
-.hero{text-align:center;padding:68px 0 38px}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:.72rem;font-weight:bold}.hero h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:.95;letter-spacing:-3px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{color:#bbb;line-height:1.7;max-width:650px;margin:auto}
-.btn{border:1px solid var(--gold);border-radius:6px;padding:12px 17px;background:linear-gradient(135deg,#f1d98e,#b88a35);color:#171108;font-weight:bold;cursor:pointer}.btn.alt{background:transparent;color:var(--gold2)}.btn:disabled{opacity:.5;cursor:not-allowed}
+:root {
+  --bg:#090909;
+  --panel:#151515;
+  --gold:#d8b45b;
+  --gold2:#f2d88e;
+  --muted:#aaa;
+  --line:#4b3a1c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(ellipse at 50% -10%,#392a10,#111 38%,#080808 75%);
+  color:#f6f1e6;font-family:Arial,Helvetica,sans-serif
+}
+.wrap{width:min(1120px,92%);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:1.25rem}
+.brand span{color:white}
+.pill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--gold2);font-size:.7rem;letter-spacing:1.3px}
+.hero{text-align:center;padding:65px 0 35px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:.72rem;font-weight:bold}
+.hero h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:.95;letter-spacing:-3px;margin:18px 0}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{color:#bbb;line-height:1.7;max-width:650px;margin:auto}
 .notice{border:1px solid #725724;background:#c69b2910;padding:13px 15px;border-radius:8px;color:#c9c1b0;font-size:.84rem;line-height:1.55;margin:20px auto 28px;max-width:900px}
-.auth{background:#121212;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 auto 30px;max-width:720px}.auth h2{margin:0 0 8px;font-size:1.2rem}.auth p{color:#aaa;font-size:.86rem;line-height:1.5}.authrow{display:flex;gap:9px;flex-wrap:wrap}.auth input{flex:1;min-width:190px;background:#090909;border:1px solid #514329;color:white;padding:12px;border-radius:6px;outline:none}.auth input:focus{border-color:var(--gold)}#authStatus{font-size:.82rem;color:var(--gold2);min-height:18px;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:800px;margin:0 auto 48px}.stat{background:#121212;border:1px solid var(--line);border-radius:9px;padding:17px 8px;text-align:center}.stat strong{display:block;color:var(--gold2);font-size:1.5rem}.stat span{color:#aaa;font-size:.67rem;letter-spacing:1px}
-.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 18px}.heading h2{margin:0;font-size:1.65rem}.heading p{margin:6px 0 0;color:#999;font-size:.85rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(150deg,#1b1b1b,#101010);border:1px solid var(--line);border-radius:11px;overflow:hidden}.art{height:110px;display:grid;place-items:center;background:radial-gradient(circle at 50% 100%,#795a24,#21190d 70%)}.avatar{width:68px;height:68px;border:2px solid var(--gold2);border-radius:50%;display:grid;place-items:center;background:#0b0b0b;color:var(--gold2);font-weight:900;font-size:1.25rem;box-shadow:0 0 25px #d8b45b35}.body{padding:16px}.body h3{margin:0 0 5px}.handle{color:#ad9b77;font-size:.78rem}.figures{margin:13px 0;display:grid;gap:8px}.figure{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:#aaa}.figure b{color:var(--gold2);font-variant-numeric:tabular-nums}.vote{width:100%;margin-top:6px;background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:5px;padding:10px;font-weight:bold;cursor:pointer}.vote:hover:not(:disabled){background:var(--gold);color:#171108}.vote:disabled{opacity:.45;cursor:not-allowed}
-.board{margin:52px 0;background:#121212;border:1px solid var(--line);border-radius:12px;padding:21px}.board h2{margin:0 0 5px}.board>p{color:#999;font-size:.82rem;margin:0 0 16px}.row{display:grid;grid-template-columns:35px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff12}.row:last-child{border:0}.rank{color:var(--gold2);font-weight:bold}.name{font-weight:bold}.bar{height:5px;background:#2c271d;border-radius:10px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#97702b,#f1d98e)}.count{color:var(--gold2);font-size:.82rem}
+.auth{background:#121212;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 auto 30px;max-width:720px}
+.auth h2{margin:0 0 8px;font-size:1.2rem}
+.auth p{color:#aaa;font-size:.86rem;line-height:1.5}
+.authrow{display:flex;gap:9px;flex-wrap:wrap}
+.auth input{flex:1;min-width:190px;background:#090909;border:1px solid #514329;color:white;padding:12px;border-radius:6px;outline:none}
+.auth input:focus{border-color:var(--gold)}
+.btn{border:1px solid var(--gold);border-radius:6px;padding:12px 17px;background:linear-gradient(135deg,#f1d98e,#b88a35);color:#171108;font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--gold2)}
+#authStatus{font-size:.82rem;color:var(--gold2);min-height:20px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:850px;margin:0 auto 45px}
+.stat{background:#121212;border:1px solid var(--line);border-radius:9px;padding:17px 8px;text-align:center}
+.stat strong{display:block;color:var(--gold2);font-size:1.5rem}
+.stat span{color:#aaa;font-size:.67rem;letter-spacing:1px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 18px}
+.heading h2{margin:0;font-size:1.65rem}
+.heading p{margin:6px 0 0;color:#999;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(150deg,#1b1b1b,#101010);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.art{height:110px;display:grid;place-items:center;background:radial-gradient(circle at 50% 100%,#795a24,#21190d 70%)}
+.avatar{width:68px;height:68px;border:2px solid var(--gold2);border-radius:50%;display:grid;place-items:center;background:#0b0b0b;color:var(--gold2);font-weight:900;font-size:1.25rem;box-shadow:0 0 25px #d8b45b35}
+.body{padding:16px}
+.body h3{margin:0 0 5px}
+.handle{color:#ad9b77;font-size:.78rem}
+.figures{margin:13px 0;display:grid;gap:9px}
+.figure{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:#aaa}
+.figure b{color:var(--gold2);font-variant-numeric:tabular-nums}
+.snapshot{border-top:1px solid #ffffff12;padding-top:9px;margin-top:3px}
+.vote{width:100%;margin-top:6px;background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:5px;padding:10px;font-weight:bold;cursor:pointer}
+.vote:disabled{opacity:.45;cursor:not-allowed}
+.section-label{color:var(--gold);font-size:.7rem;letter-spacing:2px;font-weight:bold;margin-bottom:10px}
+.board{margin:52px 0;background:#121212;border:1px solid var(--line);border-radius:12px;padding:21px}
+.board h2{margin:0 0 5px}
+.board>p{color:#999;font-size:.82rem;margin:0 0 16px}
+.row{display:grid;grid-template-columns:35px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff12}
+.row:last-child{border:0}
+.rank{color:var(--gold2);font-weight:bold}
+.name{font-weight:bold}
+.bar{height:5px;background:#2c271d;border-radius:10px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#97702b,#f1d98e)}
+.count{color:var(--gold2);font-size:.82rem}
 footer{border-top:1px solid var(--line);text-align:center;color:#888;font-size:.78rem;line-height:1.7;padding:25px 0 35px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:50px 0 28px}.hero h1{letter-spacing:-1px}.stats{gap:6px}.stat{padding:13px 4px}.stat strong{font-size:1.2rem}.stat span{font-size:.58rem}.heading{display:block}}
-</style></head>
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){
+ .grid{grid-template-columns:1fr}
+ .hero{padding:50px 0 28px}
+ .hero h1{letter-spacing:-1px}
+ .stats{gap:6px}
+ .stat{padding:13px 4px}
+ .stat strong{font-size:1.2rem}
+ .stat span{font-size:.58rem}
+ .heading{display:block}
+}
+</style>
+</head>
 <body>
-<header class="wrap"><div class="brand">CEA <span>2026</span></div><div class="pill">COMMUNITY POLL</div></header>
+
+<header class="wrap">
+ <div class="brand">CEA <span>2026</span></div>
+ <div class="pill">COMMUNITY POLL</div>
+</header>
+
 <main class="wrap">
-<section class="hero"><div class="eyebrow">THE CREATOR SPOTLIGHT</div><h1>WHO OWNS THE<br><em>EDITING GAME?</em></h1><p>Celebrating creativity, transitions, storytelling and the craft of CapCut editing. Sign in with your email to cast one genuine community vote.</p></section>
-<div class="notice"><b>TRANSPARENCY:</b> Opening figures below are supplied by the poll organiser and are not independently verified. Genuine community votes are counted separately from those figures. CEA 2026 is an independent community poll and is not affiliated with CapCut or ByteDance.</div>
-<section class="auth">
-<h2 id="authTitle">Vote with your email</h2><p id="authHelp">Enter your email address. Supabase will send you a sign-in link. Verify your email before voting.</p>
-<div class="authrow"><input id="email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" id="signIn">Send sign-in link</button><button class="btn alt" id="signOut" hidden>Sign out</button></div>
-<div id="authStatus" aria-live="polite"></div>
-</section>
-<section class="stats">
-<div class="stat"><strong>5</strong><span>NOMINEES</span></div>
-<div class="stat"><strong id="genuineTotal">—</strong><span>GENUINE COMMUNITY VOTES</span></div>
-<div class="stat"><strong>2026</strong><span>AWARDS EDITION</span></div>
-</section>
-<section><div class="heading"><div><h2>Meet the nominees</h2><p>Opening figures and verified community votes are shown separately.</p></div></div><div class="grid" id="cards"></div></section>
-<section class="board"><h2>✦ Community leaderboard</h2><p>Ranked by genuine community votes only. Opening figures are excluded.</p><div id="leaderboard">Loading live results…</div></section>
+ <section class="hero">
+  <div class="eyebrow">THE CREATOR SPOTLIGHT</div>
+  <h1>WHO OWNS THE<br><em>EDITING GAME?</em></h1>
+  <p>Celebrating creativity, transitions, storytelling and the craft of CapCut editing. Sign in with your email to cast one community vote.</p>
+ </section>
+
+ <div class="notice">
+  <b>TRANSPARENCY:</b> Opening poll figures are supplied by the organiser and are not independently verified. They are displayed separately from verified community votes. CEA 2026 is an independent community poll and is not affiliated with CapCut or ByteDance.
+ </div>
+
+ <section class="auth">
+  <h2 id="authTitle">Vote with your email</h2>
+  <p id="authHelp">Enter your email address to receive a secure sign-in link. Verify your email before voting.</p>
+  <div class="authrow">
+   <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+   <button class="btn" id="signIn" type="button">Send sign-in link</button>
+   <button class="btn alt" id="signOut" type="button" hidden>Sign out</button>
+  </div>
+  <div id="authStatus" aria-live="polite"></div>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><strong>5</strong><span>NOMINEES</span></div>
+  <div class="stat"><strong id="genuineTotal">—</strong><span>VERIFIED COMMUNITY VOTES</span></div>
+  <div class="stat"><strong>2026</strong><span>AWARDS EDITION</span></div>
+ </section>
+
+ <section>
+  <div class="heading">
+   <div>
+    <h2>Meet the nominees</h2>
+    <p>Explore the opening poll snapshot and verified community votes.</p>
+   </div>
+  </div>
+  <div class="grid" id="cards"></div>
+ </section>
+
+ <section class="board">
+  <div class="section-label">LIVE RESULTS</div>
+  <h2>✦ Community leaderboard</h2>
+  <p>Ranked using verified community votes only. Opening figures are not included.</p>
+  <div id="leaderboard">Connecting to live results...</div>
+ </section>
 </main>
-<footer class="wrap"><div class="brand">CEA 2026</div>Independent community poll · One vote per verified email account.<br>Opening figures are organiser-supplied and are not verified vote totals.</footer>
+
+<footer class="wrap">
+ <div class="brand">CEA 2026</div>
+ Independent community poll · One vote per verified email account.<br>
+ Opening figures are organiser-supplied and are not verified vote totals.
+</footer>
+
 <script>
-/* SET THESE TWO VALUES AFTER CREATING YOUR SUPABASE PROJECT. */
+"use strict";
+
 const SUPABASE_URL = "https://quowsibthddlavjllixg.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_6CbAAQFoM4CfebA4QiSa2w_PNoy9cJl";
 
@@ -51,58 +159,245 @@ const nominees = [
  {id:"lfc-demi",name:"LFC.demi",handle:"",initials:"LD",opening:1500000},
  {id:"desire-aep",name:"Desire.aep",handle:"",initials:"DA",opening:1100000}
 ];
-const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
-const supabase = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
-let session=null, myVote=null, totals={};
-const fmt=n=>Number(n||0).toLocaleString("en-US");
-function render(){
- const cards=document.getElementById("cards");
- cards.innerHTML=nominees.map(n=>`<article class="card"><div class="art"><div class="avatar">${n.initials}</div></div><div class="body"><h3>${n.name}</h3><div class="handle">${n.handle||"CEA 2026 nominee"}</div><div class="figures"><div class="figure"><span>Organiser-supplied opening figure</span><b>${fmt(n.opening)}</b></div><div class="figure"><span>Genuine community votes</span><b>${fmt(totals[n.id]||0)}</b></div></div><button class="vote" data-vote="${n.id}" ${(!session||myVote||!configured)?"disabled":""}>${myVote===n.id?"Your vote ✓":myVote?"Already voted":!configured?"Setup required":!session?"Sign in to vote":"Vote for "+n.name}</button></div></article>`).join("");
- const sorted=[...nominees].sort((a,b)=>(totals[b.id]||0)-(totals[a.id]||0));
- const max=Math.max(1,...sorted.map(n=>totals[n.id]||0));
- document.getElementById("leaderboard").innerHTML=sorted.map((n,i)=>`<div class="row"><div class="rank">#${i+1}</div><div><div class="name">${n.name}</div><div class="bar"><i style="width:${(totals[n.id]||0)/max*100}%"></i></div></div><div class="count">${fmt(totals[n.id]||0)}</div></div>`).join("");
- document.getElementById("genuineTotal").textContent=fmt(Object.values(totals).reduce((a,b)=>a+Number(b||0),0));
- cards.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>castVote(b.dataset.vote)));
+
+/*
+  Opening figures are organiser-supplied snapshots, not genuine votes.
+  They are deliberately displayed separately from Supabase vote totals.
+*/
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+
+let db = null;
+let session = null;
+let myVote = null;
+let totals = {};
+let busy = false;
+let databaseReady = false;
+
+function status(message) {
+ $("authStatus").textContent = message;
 }
-function status(msg){document.getElementById("authStatus").textContent=msg}
-async function refreshTotals(){
- if(!supabase){totals={};render();status("Site setup needed: add your Supabase project URL and anon key to this file, then run the SQL setup script.");return}
- const {data,error}=await supabase.rpc("cea_vote_totals");
- if(error){status("Could not load live votes. Check that the database setup SQL has been run.");console.error(error);return}
- totals={};(data||[]).forEach(r=>totals[r.nominee_id]=Number(r.vote_count));render();
+
+function render() {
+ $("cards").innerHTML = nominees.map(n => `
+  <article class="card">
+   <div class="art"><div class="avatar">${n.initials}</div></div>
+   <div class="body">
+    <h3>${n.name}</h3>
+    <div class="handle">${n.handle || "CEA 2026 nominee"}</div>
+    <div class="figures">
+     <div class="figure">
+      <span>Opening poll snapshot</span>
+      <b>${fmt(n.opening)}</b>
+     </div>
+     <div class="figure">
+      <span>Verified community votes</span>
+      <b>${databaseReady ? fmt(totals[n.id] || 0) : "—"}</b>
+     </div>
+    </div>
+    <button class="vote" data-vote="${n.id}"
+     ${(!databaseReady || !session || myVote || busy) ? "disabled" : ""}>
+     ${myVote === n.id ? "Your vote ✓" :
+       myVote ? "Already voted" :
+       !databaseReady ? "Voting unavailable" :
+       !session ? "Sign in to vote" : "Vote for " + n.name}
+    </button>
+   </div>
+  </article>
+ `).join("");
+
+ $("cards").querySelectorAll("[data-vote]").forEach(button => {
+  button.addEventListener("click", () => castVote(button.dataset.vote));
+ });
+
+ const sorted = [...nominees].sort(
+  (a,b) => (totals[b.id] || 0) - (totals[a.id] || 0)
+ );
+ const max = Math.max(1,...sorted.map(n => totals[n.id] || 0));
+
+ $("leaderboard").innerHTML = sorted.map((n,i) => `
+  <div class="row">
+   <div class="rank">#${i+1}</div>
+   <div>
+    <div class="name">${n.name}</div>
+    <div class="bar"><i style="width:${(totals[n.id] || 0) / max * 100}%"></i></div>
+   </div>
+   <div class="count">${databaseReady ? fmt(totals[n.id] || 0) : "—"}</div>
+  </div>
+ `).join("");
+
+ $("genuineTotal").textContent = databaseReady
+  ? fmt(Object.values(totals).reduce((a,b) => a + Number(b || 0),0))
+  : "—";
 }
-async function loadMyVote(){
- if(!session||!supabase){myVote=null;render();return}
- const {data,error}=await supabase.rpc("cea_my_vote");
- if(error){status("Signed in, but could not check voting status.");return}
- myVote=data||null;render();
+
+function connectDatabase() {
+ if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  status("The sign-in service could not load. Check your connection and reload.");
+  return false;
+ }
+ try {
+  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  return true;
+ } catch(error) {
+  console.error(error);
+  status("Could not connect to the sign-in service.");
+  return false;
+ }
 }
-async function castVote(id){
- if(!session){status("Please sign in with your verified email first.");return}
- if(myVote){status("This account has already used its vote.");return}
- const nominee=nominees.find(n=>n.id===id);if(!nominee)return;
- const buttons=document.querySelectorAll("[data-vote]");buttons.forEach(b=>b.disabled=true);
- const {data,error}=await supabase.rpc("cea_cast_vote",{p_nominee_id:id});
- if(error){status(error.message.includes("duplicate")?"This account has already voted.":"Vote not recorded: "+error.message);await loadMyVote();return}
- myVote=id;status("Your vote for "+nominee.name+" has been recorded. Thank you!");
- await refreshTotals();render();
+
+async function refreshTotals() {
+ if (!db) return;
+ try {
+  const {data,error} = await db.rpc("cea_vote_totals");
+  if (error) throw error;
+
+  totals = {};
+  (data || []).forEach(item => {
+   totals[item.nominee_id] = Number(item.vote_count);
+  });
+  databaseReady = true;
+  render();
+ } catch(error) {
+  console.error(error);
+  databaseReady = false;
+  status("Live results could not load. Check the Supabase database setup.");
+  render();
+ }
 }
-document.getElementById("signIn").addEventListener("click",async()=>{
- if(!supabase){await refreshTotals();return}
- const email=document.getElementById("email").value.trim();
- if(!email){status("Enter your email address first.");return}
- const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
- status(error?"Could not send sign-in link: "+error.message:"Check your inbox for your secure sign-in link. You must verify your email before voting.");
-});
-document.getElementById("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();});
-async function init(){
+
+async function loadMyVote() {
+ if (!db || !session) {
+  myVote = null;
+  render();
+  return;
+ }
+ try {
+  const {data,error} = await db.rpc("cea_my_vote");
+  if (error) throw error;
+  myVote = data || null;
+  render();
+ } catch(error) {
+  console.error(error);
+  status("Could not check your voting status.");
+ }
+}
+
+async function castVote(id) {
+ if (!db || !session || myVote || busy) return;
+
+ const nominee = nominees.find(n => n.id === id);
+ if (!nominee) return;
+
+ busy = true;
  render();
- if(!configured){await refreshTotals();return}
- const {data}=await supabase.auth.getSession();session=data.session;
- supabase.auth.onAuthStateChange(async(_event,newSession)=>{session=newSession;document.getElementById("signOut").hidden=!session;document.getElementById("signIn").hidden=!!session;document.getElementById("email").hidden=!!session;document.getElementById("authTitle").textContent=session?"Signed in":"Vote with your email";document.getElementById("authHelp").textContent=session?"Your email account is signed in. You can cast one vote.":"Enter your email address to receive a sign-in link.";await loadMyVote();});
- document.getElementById("signOut").hidden=!session;document.getElementById("signIn").hidden=!!session;document.getElementById("email").hidden=!!session;
- if(session){document.getElementById("authTitle").textContent="Signed in";document.getElementById("authHelp").textContent="Your email account is signed in. You can cast one vote.";await loadMyVote()}
- await refreshTotals();
+ status("Recording your vote...");
+
+ try {
+  const {error} = await db.rpc("cea_cast_vote",{p_nominee_id:id});
+  if (error) throw error;
+
+  myVote = id;
+  status("Your vote for " + nominee.name + " has been recorded.");
+  await refreshTotals();
+ } catch(error) {
+  console.error(error);
+  status("Vote not recorded: " + error.message);
+  await loadMyVote();
+ } finally {
+  busy = false;
+  render();
+ }
 }
+
+async function sendSignInLink() {
+ if (!db) {
+  status("Sign-in is unavailable because the Supabase library did not load.");
+  return;
+ }
+
+ const email = $("email").value.trim();
+ if (!email) {
+  status("Please enter your email address.");
+  $("email").focus();
+  return;
+ }
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  status("Please enter a valid email address.");
+  return;
+ }
+
+ const button = $("signIn");
+ button.disabled = true;
+ button.textContent = "Sending...";
+ status("Requesting your secure sign-in link...");
+
+ try {
+  const {error} = await db.auth.signInWithOtp({
+   email,
+   options:{
+    emailRedirectTo:window.location.origin + window.location.pathname
+   }
+  });
+  if (error) throw error;
+  status("Sign-in link requested. Check your inbox and spam folder.");
+ } catch(error) {
+  console.error(error);
+  status("Could not send the link: " + error.message);
+ } finally {
+  button.disabled = false;
+  button.textContent = "Send sign-in link";
+ }
+}
+
+function updateAuthDisplay() {
+ $("signOut").hidden = !session;
+ $("signIn").hidden = !!session;
+ $("email").hidden = !!session;
+ $("authTitle").textContent = session ? "Signed in" : "Vote with your email";
+ $("authHelp").textContent = session
+  ? "Your email account is signed in. You can cast one vote."
+  : "Enter your email address to receive a secure sign-in link.";
+ render();
+}
+
+async function init() {
+ /* Show the nominees before trying to connect to Supabase. */
+ render();
+
+ $("signIn").addEventListener("click",sendSignInLink);
+
+ $("signOut").addEventListener("click",async () => {
+  if (!db) return;
+  const {error} = await db.auth.signOut();
+  if (error) status("Could not sign out: " + error.message);
+ });
+
+ if (!connectDatabase()) return;
+
+ try {
+  const {data,error} = await db.auth.getSession();
+  if (error) throw error;
+
+  session = data.session;
+  updateAuthDisplay();
+
+  db.auth.onAuthStateChange((_event,newSession) => {
+   session = newSession;
+   updateAuthDisplay();
+   loadMyVote();
+  });
+
+  if (session) await loadMyVote();
+  await refreshTotals();
+
+ } catch(error) {
+  console.error(error);
+  status("Could not initialise the sign-in service. Reload the page.");
+ }
+}
+
 init();
-</script></body></html>
+</script>
+</body>
+</html>
